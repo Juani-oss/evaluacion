@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-gray-900 text-white flex flex-col">
+    <div class="p-6 text-2xl font-bold border-b border-gray-700">
+      Aula Virtual
+    </div>
+
+    <nav class="flex-1 p-4 space-y-2">
+      <a href="/dashboard"
+         class="block px-4 py-2 rounded bg-gray-800 hover:bg-gray-700">
+        Dashboard
+      </a>
+      <a href="/cursos"
+         class="block px-4 py-2 rounded hover:bg-gray-700">
+        Cursos
+      </a>
+      <a href="/inscripciones"
+         class="block px-4 py-2 rounded hover:bg-gray-700">
+        Inscripciones
+      </a>
+      <a href="/usuarios"
+         class="block px-4 py-2 rounded hover:bg-gray-700">
+        Usuarios
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-700">
+      <a href="/logout" class="block px-4 py-2 rounded hover:bg-red-600">
+        Cerrar sesión
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 p-6">
+
+    <!-- HEADER -->
+    <header class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-gray-800">
+        Dashboard
+      </h1>
+
+      <span class="text-gray-600">
+                Bienvenido, Admin
+            </span>
+    </header>
+
+    <!-- CARDS -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-gray-500 text-sm">Cursos</h2>
+        <p class="text-3xl font-bold text-blue-600">12</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-gray-500 text-sm">Inscripciones</h2>
+        <p class="text-3xl font-bold text-green-600">45</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-gray-500 text-sm">Usuarios</h2>
+        <p class="text-3xl font-bold text-purple-600">18</p>
+      </div>
+
+    </section>
+
+    <!-- TABLA -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold mb-4 text-gray-700">
+        Últimos cursos registrados
+      </h2>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm text-left">
+          <thead class="bg-gray-100 text-gray-600 uppercase">
+          <tr>
+            <th class="px-6 py-3">Curso</th>
+            <th class="px-6 py-3">Cupo</th>
+            <th class="px-6 py-3">Estado</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y">
+          <tr>
+            <td class="px-6 py-4">Java Básico</td>
+            <td class="px-6 py-4">30</td>
+            <td class="px-6 py-4 text-green-600">Activo</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4">Spring Boot</td>
+            <td class="px-6 py-4">25</td>
+            <td class="px-6 py-4 text-green-600">Activo</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4">React</td>
+            <td class="px-6 py-4">0</td>
+            <td class="px-6 py-4 text-red-600">Cerrado</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

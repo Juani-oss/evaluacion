@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+</head>
+<body>
+<div th:replace="components/navbar :: navbar"></div>
+
+<section class="bg-white w-1/2 mx-auto">
+    <div class="py-8 px-4 mx-auto lg:py-16">
+        <h2 class="mb-4 text-xl font-bold text-gray-900">Agregar un nuevo Producto</h2>
+        <form th:action="@{/cursos/save}" method="post" th:object="${curse}">
+            <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
+
+                <div class="sm:col-span-2">
+                    <label for="name" class="block mb-2 text-sm font-medium text-gray-900">
+                        Nombre
+                    </label>
+                    <input th:field="*{name}" type="text" id="name"
+                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                           placeholder="Nombre del curso" required>
+                </div>
+
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="w-full">
+                    <label for="cupo" class="block mb-2 text-sm font-medium text-gray-900">
+                        Código
+                    </label>
+                    <input th:field="*{cupo}" type="text" id="cupo"
+                           class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                           placeholder="PI-12345" required>
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="inline-flex items-center px-5 py-2.5 mt-6 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-800">
+                Agregar curso
+            </button>
+        </form>
+    </div>
+</section>
+</body>
+</html>
